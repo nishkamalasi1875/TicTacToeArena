@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tic Tac Toe Arena - a C-powered strategy game.">
+  <title>Tic Tac Toe Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-mark">✦</div>
+      <div>
+        <p class="eyebrow">A LITTLE STRATEGY. A LITTLE COMPETITION.</p>
+        <h1>Tic Tac Toe <span>Arena</span></h1>
+      </div>
+    </header>
+
+    <section id="home" class="panel home-panel">
+      <div class="sparkle">✧</div>
+      <p class="eyebrow">WELCOME TO THE ARENA</p>
+      <h2>Ready to make your move?</h2>
+      <p class="sub">Choose your game mode and challenge your strategy.</p>
+      <div class="mode-grid">
+        <button class="mode-card lavender" id="pvpBtn">
+          <span class="mode-icon">✦</span>
+          <strong>Two Player</strong>
+          <small>Play with a friend on the same device</small>
+        </button>
+        <button class="mode-card mint" id="cpuBtn">
+          <span class="mode-icon">♟</span>
+          <strong>Play Against Computer</strong>
+          <small>Challenge the computer's strategy</small>
+        </button>
+      </div>
+      <p class="powered">Powered by C · WebAssembly · HTML · CSS · JavaScript</p>
+    </section>
+
+    <section id="game" class="game-area hidden">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow" id="modeLabel">TWO PLAYER MODE</p>
+          <h2>Your game, your strategy.</h2>
+        </div>
+        <button class="quiet-btn" id="menuBtn">← Main menu</button>
+      </div>
+
+      <div class="scores">
+        <div class="score-card lavender"><span>PLAYER X</span><strong id="xScore">0</strong></div>
+        <div class="score-card peach"><span>DRAWS</span><strong id="drawScore">0</strong></div>
+        <div class="score-card mint"><span id="oTitle">PLAYER O</span><strong id="oScore">0</strong></div>
+      </div>
+
+      <div class="columns">
+        <section class="panel board-panel">
+          <p class="section-label">YOUR GAME BOARD</p>
+          <div id="turnPill" class="turn-pill">YOUR TURN · X</div>
+          <div id="board" class="board" role="group" aria-label="Tic tac toe board">
+            <button class="cell" data-cell="0" aria-label="Cell 1"></button>
+            <button class="cell" data-cell="1" aria-label="Cell 2"></button>
+            <button class="cell" data-cell="2" aria-label="Cell 3"></button>
+            <button class="cell" data-cell="3" aria-label="Cell 4"></button>
+            <button class="cell" data-cell="4" aria-label="Cell 5"></button>
+            <button class="cell" data-cell="5" aria-label="Cell 6"></button>
+            <button class="cell" data-cell="6" aria-label="Cell 7"></button>
+            <button class="cell" data-cell="7" aria-label="Cell 8"></button>
+            <button class="cell" data-cell="8" aria-label="Cell 9"></button>
+          </div>
+          <div class="controls">
+            <button class="action secondary" id="undoBtn">↶ Undo</button>
+            <button class="action primary" id="newBtn">↻ New Round</button>
+          </div>
+          <p class="board-note">Think ahead. Make your move. Enjoy the game!</p>
+        </section>
+
+        <aside class="side">
+          <section class="panel status-panel">
+            <p class="section-label">GAME STATUS</p>
+            <div id="status" class="status-message">The game is ready. Player X goes first.</div>
+          </section>
+          <section class="panel history-panel">
+            <p class="section-label">MOVE HISTORY <span id="moveCount">0 MOVES</span></p>
+            <ol id="history" class="history-list"><li class="empty">No moves yet. Start playing!</li></ol>
+          </section>
+          <div class="structure-note">
+            <strong>Data structures in action</strong>
+            <span>Binary game tree · Linked-list move history</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>Made for learning, logic and a little friendly competition.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
